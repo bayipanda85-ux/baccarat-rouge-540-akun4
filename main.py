@@ -36,6 +36,8 @@ def validate(text):
         raise ValueError(
             "entry is %d characters, over the %d limit" % (len(text), MAX_CHARS)
         )
+    # Round-trip through UTF-8 so a non-encodable entry fails loudly here.
+    text.encode("utf-8")
     return text
 
 
